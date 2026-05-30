@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payments
+  template:
+    metadata:
+      labels:
+        app: payments
+    spec:
+      containers:
+      - name: payments
+        image: hushtech1/payments:latest
+        ports:
+        - containerPort: 8080
+        env:
+        - name: PORT
+          value: "8080"
+        - name: MONGO_URL
+          value: "mongodb://mongo-service:27017/payments"
+        - name: ORDERS_SERVICE_URL
+          value: "http://orders-service"
+        - name: ALLOWED_ORIGIN
+          value: "http://ecommerce.local"
